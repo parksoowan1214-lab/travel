@@ -12,6 +12,8 @@
       --primary: #1f4e79;
       --primary-light: #e8f0f8;
       --accent: #e05a47;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -33,10 +35,12 @@
       z-index: 1000;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
     .logo {
@@ -44,16 +48,22 @@
       font-weight: 800;
       color: var(--primary);
     }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     nav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
     nav button {
       border: none;
       background: transparent;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -62,6 +72,31 @@
       background: var(--primary-light);
       color: var(--primary);
     }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #163a5c; }
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fecaca; }
 
     .container {
       max-width: 1320px;
@@ -171,6 +206,14 @@
       transform: translateY(-2px);
       border-color: var(--primary);
     }
+    .card-thumb {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -187,7 +230,22 @@
       font-weight: 700;
     }
     .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
-    .card-route { font-size: 0.85rem; color: #334155; margin-bottom: 10px; }
+    .card-route { font-size: 0.85rem; color: #334155; margin-bottom: 8px; }
+    .card-transit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .transit-badge {
+      font-size: 0.72rem;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
     .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .card-tag {
       font-size: 0.72rem;
@@ -215,6 +273,7 @@
     .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
 
+    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -229,8 +288,8 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
+      max-width: 720px;
+      max-height: 90vh;
       border-radius: 16px;
       overflow-y: auto;
       padding: 24px;
@@ -249,12 +308,36 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
     .modal-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
-    .modal-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .section-subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 8px;
+    }
+    .transit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .transit-item {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
     .timeline {
       border-left: 2px solid var(--primary-light);
       padding-left: 16px;
-      margin: 16px 0;
+      margin: 10px 0 16px;
     }
     .timeline-item { position: relative; margin-bottom: 14px; }
     .timeline-item::before {
@@ -279,24 +362,136 @@
       color: #334155;
       margin-top: 14px;
     }
+
+    /* Photo Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .photo-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .photo-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Form Styles */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .form-group input,
+    .form-group textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 60px; resize: vertical; }
+    .dynamic-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr auto;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .dynamic-row.spot-row {
+      grid-template-columns: 0.7fr 1.1fr 1.4fr auto;
+    }
+    .dynamic-row input {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .form-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
       .split-layout { grid-template-columns: 1fr; }
       #map { height: 360px; }
       .trip-list { max-height: none; }
-      header { flex-direction: column; gap: 10px; align-items: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+      .dynamic-row, .dynamic-row.spot-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="logo">🗾 수완의 일본 여행 아카이브</div>
-    <nav>
-      <button class="active" data-view="map">지도 뷰</button>
-      <button data-view="list">목록 뷰</button>
-      <button data-view="stats">통계</button>
-    </nav>
+    <div class="header-right">
+      <nav>
+        <button class="active" data-view="map">지도 뷰</button>
+        <button data-view="list">목록 뷰</button>
+        <button data-view="stats">통계</button>
+      </nav>
+      <button class="btn btn-primary" id="open-add-btn">+ 여행 추가</button>
+      <button class="btn" id="export-btn">백업(JSON)</button>
+      <button class="btn" id="import-btn">불러오기</button>
+      <input type="file" id="import-file" accept=".json" class="hidden" />
+    </div>
   </header>
 
   <main class="container">
@@ -310,18 +505,18 @@
         <div class="stat-value" id="stat-spots">0곳</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">대표 패스</div>
-        <div class="stat-value">청춘18티켓</div>
+        <div class="stat-label">아카이빙 사진</div>
+        <div class="stat-value" id="stat-photos">0장</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">교환학생 거점</div>
-        <div class="stat-value">야마구치 (유다온센)</div>
+        <div class="stat-label">이용 노선 기록</div>
+        <div class="stat-value" id="stat-transit">0개</div>
       </div>
     </section>
 
     <section class="filter-bar">
       <div class="tags" id="tag-filters"></div>
-      <input type="text" id="search-input" class="search-input" placeholder="장소, 노선, 키워드 검색 (예: 마쓰에성, 코난)" />
+      <input type="text" id="search-input" class="search-input" placeholder="장소, 노선, 키워드 검색 (예: 산인본선, 코난)" />
     </section>
 
     <section id="view-map" class="split-layout">
@@ -343,16 +538,105 @@
     </section>
   </main>
 
-  <div class="modal-overlay" id="modal-overlay">
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-overlay">
     <div class="modal">
-      <button class="close-btn" id="close-modal">&times;</button>
-      <div id="modal-body"></div>
+      <button class="close-btn" id="close-detail">&times;</button>
+      <div id="detail-body"></div>
     </div>
+  </div>
+
+  <!-- Add / Edit Form Modal -->
+  <div class="modal-overlay" id="form-overlay">
+    <div class="modal">
+      <button class="close-btn" id="close-form">&times;</button>
+      <h2 id="form-modal-title" style="color:var(--primary); margin-bottom:14px;">새 여행 추가</h2>
+      <form id="trip-form">
+        <input type="hidden" id="f-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>여행 제목 *</label>
+            <input type="text" id="f-title" placeholder="예: 돗토리·시마네 기차 여행" required />
+          </div>
+          <div class="form-group">
+            <label>날짜 *</label>
+            <input type="text" id="f-date" placeholder="예: 2025.12.27 ~ 2025.12.31" required />
+          </div>
+          <div class="form-group">
+            <label>지역 *</label>
+            <input type="text" id="f-region" placeholder="예: 주고쿠, 시코쿠, 주부" required />
+          </div>
+          <div class="form-group">
+            <label>사용 패스 / 교통 요약</label>
+            <input type="text" id="f-pass" placeholder="예: 청춘18티켓" />
+          </div>
+          <div class="form-group">
+            <label>지도 위도 (선택)</label>
+            <input type="number" step="any" id="f-lat" placeholder="예: 35.4723" />
+          </div>
+          <div class="form-group">
+            <label>지도 경도 (선택)</label>
+            <input type="number" step="any" id="f-lng" placeholder="예: 133.0505" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>전체 이동 경로</label>
+          <input type="text" id="f-route" placeholder="예: 돗토리 사구 → 유라 → 마쓰에성 → 모지코" />
+        </div>
+
+        <div class="form-group">
+          <label>태그 (쉼표로 구분)</label>
+          <input type="text" id="f-tags" placeholder="예: #청춘18티켓, #주고쿠, #기차여행" />
+        </div>
+
+        <div class="form-group">
+          <label>이용한 전철 / 버스 노선</label>
+          <div id="transit-inputs"></div>
+          <button type="button" class="btn" id="add-transit-btn" style="align-self:flex-start;">+ 노선 추가</button>
+        </div>
+
+        <div class="form-group">
+          <label>일자별 타임라인 / 여행지</label>
+          <div id="spot-inputs"></div>
+          <button type="button" class="btn" id="add-spot-btn" style="align-self:flex-start;">+ 일정 추가</button>
+        </div>
+
+        <div class="form-group">
+          <label>사진 추가 (파일 업로드 또는 URL)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <input type="file" id="f-photo-file" accept="image/*" multiple />
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="url" id="f-photo-url" placeholder="또는 이미지 URL 입력 후 추가 클릭" style="flex:1;" />
+            <button type="button" class="btn" id="add-photo-url-btn">URL 추가</button>
+          </div>
+          <div class="photo-grid" id="form-photo-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label>메모 & 팁</label>
+          <textarea id="f-tip" placeholder="배차 간격, 숙소명, 맛집 팁 등"></textarea>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn" id="cancel-form">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="확대 사진" />
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
-    const trips = [
+    const STORAGE_KEY = "suwan_japan_trips_v2";
+
+    const defaultTrips = [
       {
         id: "chugoku-5d",
         title: "주고쿠 5일 나홀로 기차 여행",
@@ -362,12 +646,16 @@
         route: "돗토리 사구 → 유라(코난마을) → 마쓰에성·신지호 → 이즈모시 → 하기 → 시모노세키 → 모지코",
         coords: [35.4723, 133.0505],
         tags: ["#청춘18티켓", "#주고쿠", "#나홀로여행", "#기차여행"],
+        transits: [
+          { line: "JR 산인본선", note: "돗토리~유라~마쓰에~시모노세키 구간 이용" }
+        ],
         spots: [
           { day: "1일차", place: "돗토리 사구 & 유라역(코난마을)", note: "명탐정 코난 성지순례 코스. JR 산인본선 로컬 열차 이동." },
           { day: "2일차", place: "마쓰에성 & 신지호", note: "현존 12천수 중 하나인 마쓰에성 관람 후 신지호 풍경 감상." },
           { day: "3일차", place: "이즈모시 & 하기", note: "시마네현에서 야마구치현 북부로 내려오며 소도시 감성 체험." },
           { day: "4~5일차", place: "시모노세키 & 모지코", note: "간몬 해협 건너 모지코 레트로 방문 및 지인(진태형)과 만남." }
         ],
+        photos: [],
         tip: "청춘18티켓 사용 시 배차 간격이 긴 산인본선 시간표를 미리 캡처해 두는 것이 핵심."
       },
       {
@@ -379,11 +667,16 @@
         route: "나고야 → 히메지 → 오카야마 → 히로시마(이쓰쿠시마 신사)",
         coords: [34.3853, 132.4553],
         tags: ["#청춘18티켓", "#주고쿠", "#기차여행"],
+        transits: [
+          { line: "JR 도카이도본선", note: "나고야~히메지 방면 이동" },
+          { line: "JR 산요본선", note: "히메지~오카야마~히로시마 이동" }
+        ],
         spots: [
           { day: "1일차", place: "나고야", note: "상원이형과 야키토리 식사 및 도심 이동." },
           { day: "2~3일차", place: "히메지 & 오카야마", note: "장거리 로컬 열차 환승과 성·정원 건축 탐방." },
           { day: "4~5일차", place: "히로시마 & 미야지마", note: "이쓰쿠시마 신사 방문 후 야마구치 복귀." }
         ],
+        photos: [],
         tip: "캡슐호텔이나 쾌활클럽 등을 섞어 숙박비를 절감하기 좋은 노선."
       },
       {
@@ -395,11 +688,16 @@
         route: "다카마쓰 → 치치부가하마 → 엔젤로드 → 올리브 공원 → 리쓰린 공원",
         coords: [34.3428, 134.0466],
         tags: ["#청춘18티켓", "#시코쿠", "#기차여행"],
+        transits: [
+          { line: "JR 세토오하시선", note: "혼슈~다카마쓰 연결" },
+          { line: "쇼도시마 페리", note: "다카마쓰항~쇼도시마 왕복" }
+        ],
         spots: [
           { day: "1일차", place: "치치부가하마", note: "간조 시간대 거울 같은 노을 사진 포인트." },
           { day: "2일차", place: "쇼도시마 (엔젤로드 & 올리브 공원)", note: "페리로 섬 이동 후 주요 명소 순회." },
           { day: "3일차", place: "리쓰린 공원", note: "전통 일본 정원의 조경미 감상 후 귀환." }
         ],
+        photos: [],
         tip: "치치부가하마와 엔젤로드는 물때(간조 시간) 확인이 가장 중요."
       },
       {
@@ -411,10 +709,15 @@
         route: "유다온센역 → JR 산인본선 → 블루라인버스 → 츠노시마대교",
         coords: [34.3547, 130.8841],
         tags: ["#당일치기", "#주고쿠", "#기차여행"],
+        transits: [
+          { line: "JR 산인본선", note: "서쪽 해안까지 이동" },
+          { line: "블루라인버스", note: "츠노시마대교 방면 환승" }
+        ],
         spots: [
           { day: "오전", place: "유다온센역 출발", note: "산인본선 열차로 서쪽 해안까지 이동." },
           { day: "오후", place: "츠노시마대교", note: "블루라인버스 환승 후 에메랄드빛 바다와 대교 조망." }
         ],
+        photos: [],
         tip: "블루라인버스 배차 간격이 길어 왕복 시간표를 반드시 사전에 체크할 것."
       },
       {
@@ -426,11 +729,15 @@
         route: "유다온센역 · 야마구치대학 · 루리코지 · 아키요시다이 · 가라토시장",
         coords: [34.1785, 131.4737],
         tags: ["#교환학생", "#주고쿠"],
+        transits: [
+          { line: "JR 야마구치선", note: "유다온센역 이용" }
+        ],
         spots: [
           { day: "상시", place: "야마구치대학 & 유다온센역", note: "국제종합과학부 교환학생 생활 및 러닝 코스." },
           { day: "나들이", place: "루리코지 & 아키요시다이", note: "친구 모모코 차로 드라이브하며 방문한 대표 명소." },
           { day: "귀국 전", place: "시모노세키 가라토시장 & 페리", note: "시모노세키항에서 부산행 페리로 귀국." }
         ],
+        photos: [],
         tip: "야마구치 시내에서 루리코지·아키요시다이는 대중교통보다 차량 이동이 훨씬 수월."
       },
       {
@@ -442,19 +749,41 @@
         route: "주부국제공항(메이테쓰선) → 나고야 시내",
         coords: [35.1815, 136.9066],
         tags: ["#도심여행", "#주부"],
+        transits: [
+          { line: "메이테쓰선", note: "공항~나고야 시내 이동" },
+          { line: "나고야 시영 지하철", note: "시내 주요 거점 이동" }
+        ],
         spots: [
           { day: "1~4일차", place: "나고야 시내", note: "친구 집 숙박, 메이테쓰선 및 나고야 지하철로 이동." }
         ],
+        photos: [],
         tip: "한여름 방문 시 지하상가와 지하철 동선 위주로 일정 짜기."
       }
     ];
 
+    function loadTrips() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return defaultTrips;
+    }
+
+    function saveTrips() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
+      } catch (e) {
+        alert("저장 공간(localStorage)이 부족합니다. 사진 용량을 줄이거나 백업(JSON) 기능을 이용해 주세요.");
+      }
+    }
+
+    let trips = loadTrips();
     let activeTag = "전체";
     let searchQuery = "";
     let map = null;
     let markers = [];
+    let formPhotos = [];
 
-    // Safe Map Initialization
     function initMap() {
       const mapEl = document.getElementById("map");
       try {
@@ -465,30 +794,39 @@
             attribution: "&copy; OpenStreetMap contributors"
           }).addTo(map);
         } else {
-          mapEl.innerHTML = "지도 라이브러리를 불러오지 못했습니다. 목록 뷰와 카드 기능은 정상 작동합니다.";
+          mapEl.innerHTML = "지도 라이브러리를 불러오지 못했습니다. 목록 뷰와 편집 기능은 정상 작동합니다.";
         }
       } catch (err) {
         mapEl.innerHTML = "지도를 초기화하는 중 오류가 발생했습니다.";
       }
     }
 
-    document.getElementById("stat-trips").textContent = trips.length + "건";
-    const totalSpots = trips.reduce((acc, t) => acc + t.spots.length, 0);
-    document.getElementById("stat-spots").textContent = totalSpots + "곳+";
+    function updateSummary() {
+      document.getElementById("stat-trips").textContent = trips.length + "건";
+      document.getElementById("stat-spots").textContent =
+        trips.reduce((acc, t) => acc + (t.spots ? t.spots.length : 0), 0) + "곳";
+      document.getElementById("stat-photos").textContent =
+        trips.reduce((acc, t) => acc + (t.photos ? t.photos.length : 0), 0) + "장";
+      document.getElementById("stat-transit").textContent =
+        trips.reduce((acc, t) => acc + (t.transits ? t.transits.length : 0), 0) + "개";
+    }
 
-    const allTags = ["전체", ...new Set(trips.flatMap(t => t.tags))];
-    const tagContainer = document.getElementById("tag-filters");
-    allTags.forEach(tag => {
-      const btn = document.createElement("button");
-      btn.className = "tag-btn" + (tag === activeTag ? " active" : "");
-      btn.textContent = tag;
-      btn.addEventListener("click", () => {
-        activeTag = tag;
-        document.querySelectorAll(".tag-btn").forEach(b => b.classList.toggle("active", b.textContent === tag));
-        render();
+    function renderTags() {
+      const allTags = ["전체", ...new Set(trips.flatMap(t => t.tags || []))];
+      if (!allTags.includes(activeTag)) activeTag = "전체";
+      const tagContainer = document.getElementById("tag-filters");
+      tagContainer.innerHTML = "";
+      allTags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.className = "tag-btn" + (tag === activeTag ? " active" : "");
+        btn.textContent = tag;
+        btn.addEventListener("click", () => {
+          activeTag = tag;
+          render();
+        });
+        tagContainer.appendChild(btn);
       });
-      tagContainer.appendChild(btn);
-    });
+    }
 
     document.getElementById("search-input").addEventListener("input", e => {
       searchQuery = e.target.value.trim().toLowerCase();
@@ -511,8 +849,13 @@
 
     function getFilteredTrips() {
       return trips.filter(t => {
-        const matchTag = activeTag === "전체" || t.tags.includes(activeTag);
-        const text = (t.title + " " + t.route + " " + t.region + " " + t.spots.map(s => s.place + " " + s.note).join(" ")).toLowerCase();
+        const tags = t.tags || [];
+        const matchTag = activeTag === "전체" || tags.includes(activeTag);
+        const text = (
+          t.title + " " + t.route + " " + t.region + " " +
+          (t.transits || []).map(tr => tr.line + " " + tr.note).join(" ") + " " +
+          (t.spots || []).map(s => s.place + " " + s.note).join(" ")
+        ).toLowerCase();
         return matchTag && (!searchQuery || text.includes(searchQuery));
       });
     }
@@ -520,28 +863,56 @@
     function createCard(trip) {
       const card = document.createElement("div");
       card.className = "trip-card";
+      const thumbHtml = trip.photos && trip.photos.length
+        ? '<img class="card-thumb" src="' + trip.photos[0] + '" alt="' + trip.title + '" />'
+        : "";
+      const transitHtml = (trip.transits || []).length
+        ? '<div class="card-transit">' + trip.transits.map(tr => '<span class="transit-badge">🚆 ' + tr.line + '</span>').join("") + '</div>'
+        : "";
       card.innerHTML =
+        thumbHtml +
         '<div class="card-top">' +
           '<span class="card-date">' + trip.date + '</span>' +
-          '<span class="card-badge">' + trip.pass + '</span>' +
+          '<span class="card-badge">' + (trip.pass || trip.region) + '</span>' +
         '</div>' +
         '<div class="card-title">' + trip.title + '</div>' +
-        '<div class="card-route">' + trip.route + '</div>' +
+        '<div class="card-route">' + (trip.route || "") + '</div>' +
+        transitHtml +
         '<div class="card-tags">' +
-          trip.tags.map(tag => '<span class="card-tag">' + tag + '</span>').join("") +
+          (trip.tags || []).map(tag => '<span class="card-tag">' + tag + '</span>').join("") +
         '</div>';
-      card.addEventListener("click", () => openModal(trip));
+      card.addEventListener("click", () => openDetail(trip.id));
       return card;
     }
 
-    function openModal(trip) {
-      const body = document.getElementById("modal-body");
+    function openDetail(id) {
+      const trip = trips.find(t => t.id === id);
+      if (!trip) return;
+      const body = document.getElementById("detail-body");
+      const transitsHtml = (trip.transits || []).length
+        ? '<div class="section-subtitle">이용한 전철 · 버스 노선</div>' +
+          '<div class="transit-list">' +
+            trip.transits.map(tr => '<div class="transit-item"><strong>' + tr.line + '</strong>' + (tr.note ? ' — ' + tr.note : '') + '</div>').join("") +
+          '</div>'
+        : "";
+      const photosHtml = (trip.photos || []).length
+        ? '<div class="section-subtitle">사진 아카이브 (' + trip.photos.length + '장)</div>' +
+          '<div class="photo-grid">' +
+            trip.photos.map(src => '<div class="photo-card"><img src="' + src + '" onclick="openLightbox(this.src)" /></div>').join("") +
+          '</div>'
+        : "";
       body.innerHTML =
+        '<div class="modal-actions">' +
+          '<button class="btn btn-primary" onclick="openEditForm(\'' + trip.id + '\')">수정</button>' +
+          '<button class="btn btn-danger" onclick="deleteTrip(\'' + trip.id + '\')">삭제</button>' +
+        '</div>' +
         '<div class="modal-title">' + trip.title + '</div>' +
-        '<div class="modal-meta">' + trip.date + ' · ' + trip.region + ' · ' + trip.pass + '</div>' +
-        '<div style="font-size:0.88rem; margin-bottom:12px; color:#334155;"><strong>이동 경로:</strong> ' + trip.route + '</div>' +
+        '<div class="modal-meta">' + trip.date + ' · ' + trip.region + (trip.pass ? ' · ' + trip.pass : '') + '</div>' +
+        (trip.route ? '<div style="font-size:0.88rem; margin-bottom:10px; color:#334155;"><strong>이동 경로:</strong> ' + trip.route + '</div>' : '') +
+        transitsHtml +
+        '<div class="section-subtitle">일자별 타임라인</div>' +
         '<div class="timeline">' +
-          trip.spots.map(s =>
+          (trip.spots || []).map(s =>
             '<div class="timeline-item">' +
               '<div class="tl-day">' + s.day + '</div>' +
               '<div class="tl-place">' + s.place + '</div>' +
@@ -549,17 +920,248 @@
             '</div>'
           ).join("") +
         '</div>' +
-        '<div class="tip-box"><strong>메모 & 팁:</strong> ' + trip.tip + '</div>';
-      document.getElementById("modal-overlay").classList.add("open");
+        photosHtml +
+        (trip.tip ? '<div class="tip-box"><strong>메모 & 팁:</strong> ' + trip.tip + '</div>' : '');
+      document.getElementById("detail-overlay").classList.add("open");
     }
 
-    document.getElementById("close-modal").addEventListener("click", () => {
-      document.getElementById("modal-overlay").classList.remove("open");
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    document.getElementById("lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
     });
-    document.getElementById("modal-overlay").addEventListener("click", e => {
-      if (e.target.id === "modal-overlay") {
-        document.getElementById("modal-overlay").classList.remove("open");
+
+    function deleteTrip(id) {
+      if (!confirm("이 여행 기록을 정말 삭제할까요?")) return;
+      trips = trips.filter(t => t.id !== id);
+      saveTrips();
+      document.getElementById("detail-overlay").classList.remove("open");
+      renderAll();
+    }
+
+    function addTransitRow(line = "", note = "") {
+      const container = document.getElementById("transit-inputs");
+      const row = document.createElement("div");
+      row.className = "dynamic-row";
+      row.innerHTML =
+        '<input type="text" class="tr-line" placeholder="노선명 (예: JR 산인본선)" value="' + line.replace(/"/g, '&quot;') + '" />' +
+        '<input type="text" class="tr-note" placeholder="메모 (예: 배차간격, 환승역)" value="' + note.replace(/"/g, '&quot;') + '" />' +
+        '<button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">삭제</button>';
+      container.appendChild(row);
+    }
+
+    function addSpotRow(day = "", place = "", note = "") {
+      const container = document.getElementById("spot-inputs");
+      const row = document.createElement("div");
+      row.className = "dynamic-row spot-row";
+      row.innerHTML =
+        '<input type="text" class="sp-day" placeholder="1일차" value="' + day.replace(/"/g, '&quot;') + '" />' +
+        '<input type="text" class="sp-place" placeholder="장소명" value="' + place.replace(/"/g, '&quot;') + '" />' +
+        '<input type="text" class="sp-note" placeholder="메모" value="' + note.replace(/"/g, '&quot;') + '" />' +
+        '<button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">삭제</button>';
+      container.appendChild(row);
+    }
+
+    function renderFormPhotos() {
+      const preview = document.getElementById("form-photo-preview");
+      preview.innerHTML = formPhotos.map((src, idx) =>
+        '<div class="photo-card">' +
+          '<img src="' + src + '" />' +
+          '<button type="button" class="photo-del" onclick="removeFormPhoto(' + idx + ')">&times;</button>' +
+        '</div>'
+      ).join("");
+    }
+
+    function removeFormPhoto(idx) {
+      formPhotos.splice(idx, 1);
+      renderFormPhotos();
+    }
+
+    document.getElementById("add-transit-btn").addEventListener("click", () => addTransitRow());
+    document.getElementById("add-spot-btn").addEventListener("click", () => addSpotRow());
+
+    document.getElementById("add-photo-url-btn").addEventListener("click", () => {
+      const urlInput = document.getElementById("f-photo-url");
+      const url = urlInput.value.trim();
+      if (!url) return;
+      formPhotos.push(url);
+      urlInput.value = "";
+      renderFormPhotos();
+    });
+
+    // Compress uploaded image for localStorage compatibility
+    document.getElementById("f-photo-file").addEventListener("change", e => {
+      const files = Array.from(e.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            formPhotos.push(canvas.toDataURL("image/jpeg", 0.72));
+            renderFormPhotos();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
+    });
+
+    function openAddForm() {
+      document.getElementById("form-modal-title").textContent = "새 여행 추가";
+      document.getElementById("trip-form").reset();
+      document.getElementById("f-id").value = "";
+      document.getElementById("transit-inputs").innerHTML = "";
+      document.getElementById("spot-inputs").innerHTML = "";
+      formPhotos = [];
+      renderFormPhotos();
+      addTransitRow();
+      addSpotRow("1일차", "", "");
+      document.getElementById("form-overlay").classList.add("open");
+    }
+
+    function openEditForm(id) {
+      const trip = trips.find(t => t.id === id);
+      if (!trip) return;
+      document.getElementById("detail-overlay").classList.remove("open");
+      document.getElementById("form-modal-title").textContent = "여행 정보 수정";
+      document.getElementById("f-id").value = trip.id;
+      document.getElementById("f-title").value = trip.title;
+      document.getElementById("f-date").value = trip.date;
+      document.getElementById("f-region").value = trip.region;
+      document.getElementById("f-pass").value = trip.pass || "";
+      document.getElementById("f-lat").value = trip.coords ? trip.coords[0] : "";
+      document.getElementById("f-lng").value = trip.coords ? trip.coords[1] : "";
+      document.getElementById("f-route").value = trip.route || "";
+      document.getElementById("f-tags").value = (trip.tags || []).join(", ");
+      document.getElementById("f-tip").value = trip.tip || "";
+
+      document.getElementById("transit-inputs").innerHTML = "";
+      (trip.transits || []).forEach(tr => addTransitRow(tr.line, tr.note));
+      if (!(trip.transits || []).length) addTransitRow();
+
+      document.getElementById("spot-inputs").innerHTML = "";
+      (trip.spots || []).forEach(sp => addSpotRow(sp.day, sp.place, sp.note));
+      if (!(trip.spots || []).length) addSpotRow();
+
+      formPhotos = [...(trip.photos || [])];
+      renderFormPhotos();
+      document.getElementById("form-overlay").classList.add("open");
+    }
+
+    document.getElementById("open-add-btn").addEventListener("click", openAddForm);
+    document.getElementById("close-form").addEventListener("click", () => {
+      document.getElementById("form-overlay").classList.remove("open");
+    });
+    document.getElementById("cancel-form").addEventListener("click", () => {
+      document.getElementById("form-overlay").classList.remove("open");
+    });
+    document.getElementById("close-detail").addEventListener("click", () => {
+      document.getElementById("detail-overlay").classList.remove("open");
+    });
+
+    document.getElementById("trip-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("f-id").value || ("trip-" + Date.now());
+      const lat = parseFloat(document.getElementById("f-lat").value);
+      const lng = parseFloat(document.getElementById("f-lng").value);
+      const coords = (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : [35.0, 135.0];
+
+      const transits = Array.from(document.querySelectorAll("#transit-inputs .dynamic-row"))
+        .map(row => ({
+          line: row.querySelector(".tr-line").value.trim(),
+          note: row.querySelector(".tr-note").value.trim()
+        }))
+        .filter(tr => tr.line);
+
+      const spots = Array.from(document.querySelectorAll("#spot-inputs .dynamic-row"))
+        .map(row => ({
+          day: row.querySelector(".sp-day").value.trim() || "일정",
+          place: row.querySelector(".sp-place").value.trim(),
+          note: row.querySelector(".sp-note").value.trim()
+        }))
+        .filter(sp => sp.place);
+
+      const tags = document.getElementById("f-tags").value
+        .split(",")
+        .map(t => t.trim())
+        .filter(Boolean)
+        .map(t => t.startsWith("#") ? t : "#" + t);
+
+      const tripData = {
+        id,
+        title: document.getElementById("f-title").value.trim(),
+        date: document.getElementById("f-date").value.trim(),
+        region: document.getElementById("f-region").value.trim(),
+        pass: document.getElementById("f-pass").value.trim(),
+        route: document.getElementById("f-route").value.trim(),
+        coords,
+        tags,
+        transits,
+        spots,
+        photos: [...formPhotos],
+        tip: document.getElementById("f-tip").value.trim()
+      };
+
+      const existingIdx = trips.findIndex(t => t.id === id);
+      if (existingIdx >= 0) {
+        trips[existingIdx] = tripData;
+      } else {
+        trips.unshift(tripData);
       }
+
+      saveTrips();
+      document.getElementById("form-overlay").classList.remove("open");
+      renderAll();
+    });
+
+    // Export / Import JSON backup
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(trips, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "japan-trips-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("import-btn").addEventListener("click", () => {
+      document.getElementById("import-file").click();
+    });
+
+    document.getElementById("import-file").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            trips = parsed;
+            saveTrips();
+            renderAll();
+            alert("백업 데이터를 성공적으로 불러왔습니다.");
+          }
+        } catch (err) {
+          alert("올바른 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
     });
 
     function renderStats() {
@@ -567,12 +1169,17 @@
       const tagCounts = {};
       trips.forEach(t => {
         regionCounts[t.region] = (regionCounts[t.region] || 0) + 1;
-        t.tags.forEach(tag => { tagCounts[tag] = (tagCounts[tag] || 0) + 1; });
+        (t.tags || []).forEach(tag => { tagCounts[tag] = (tagCounts[tag] || 0) + 1; });
       });
 
       const renderBars = (containerId, counts) => {
         const el = document.getElementById(containerId);
-        const max = Math.max(...Object.values(counts));
+        const values = Object.values(counts);
+        if (!values.length) {
+          el.innerHTML = "<p style='color:var(--muted); font-size:0.85rem;'>데이터가 없습니다.</p>";
+          return;
+        }
+        const max = Math.max(...values);
         el.innerHTML = Object.entries(counts)
           .sort((a, b) => b[1] - a[1])
           .map(([k, v]) =>
@@ -603,18 +1210,24 @@
         mapList.appendChild(createCard(trip));
         gridList.appendChild(createCard(trip));
 
-        if (map && typeof L !== "undefined") {
+        if (map && typeof L !== "undefined" && trip.coords) {
           const marker = L.marker(trip.coords).addTo(map);
           marker.bindPopup("<strong>" + trip.title + "</strong><br><small>" + trip.date + "</small>");
-          marker.on("click", () => openModal(trip));
+          marker.on("click", () => openDetail(trip.id));
           markers.push(marker);
         }
       });
     }
 
+    function renderAll() {
+      updateSummary();
+      renderTags();
+      renderStats();
+      render();
+    }
+
     initMap();
-    renderStats();
-    render();
+    renderAll();
   </script>
 </body>
 </html>
